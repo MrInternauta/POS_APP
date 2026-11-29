@@ -2,3 +2,5 @@ node_modules/
 thumbs/
 thumbs-input.json
 shots/
+client_secret*.json
+youtube-token.json

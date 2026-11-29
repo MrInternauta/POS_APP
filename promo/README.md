@@ -97,3 +97,27 @@ Sin música, para que YouTube no reclame derechos (Content ID).
 
 La tipografía es Avenir Next (macOS) y la paleta sale del propio icono de la app:
 coral `#E94E3C`, slate `#3F5C74` y fondo `#0D121E`.
+
+## YouTube
+
+`pipeline.json` describe todo el flujo (datos → capturas → grabación → render → copia → subida) y
+`tools/pipeline.js` lo corre. La subida usa YouTube Data API v3 con un OAuth client de "Desktop app":
+una sola vez, en Google Cloud Console hay que habilitar *YouTube Data API v3*, crear el cliente,
+agregarse como test user y descargar el JSON a `~/.config/minipos-promo/client_secret.json`
+(o apuntar `YT_CLIENT_SECRETS` a él). El token se guarda en `~/.config/minipos-promo/youtube-token.json`;
+nada de eso vive en el repo.
+
+```bash
+cd promo/tools
+node pipeline.js                 # todo: video + subida
+node pipeline.js --skip-video    # sólo la subida
+node pipeline.js --dry-run       # imprime los pasos sin correrlos
+node pipeline.js --only shoot,render   # pasos sueltos; también --from, --skip-upload, --privacy
+node youtube-upload.js --dry-run # metadatos y tamaño que se subirían
+```
+
+La primera subida abre el navegador para autorizar (`youtube.upload`). El título, la descripción y la
+privacidad salen del bloque `youtube` de `pipeline.json`; `--privacy` los pisa. Al terminar imprime el
+enlace `youtu.be/…` y deja `playstore/youtube.json` con el id. Ojo: un proyecto de Google sin verificar
+deja los videos bloqueados en `private` — en ese caso el script avisa y la visibilidad se cambia a mano
+en YouTube Studio.
