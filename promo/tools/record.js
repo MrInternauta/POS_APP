@@ -81,7 +81,7 @@ async function center(page, selector, index = 0) {
     await ts.tap(x, y);
   };
 
-  await sleep(900);
+  await sleep(700);
 
   // 1. Swipe products into the cart
   for (const row of SWIPED) {
@@ -94,7 +94,11 @@ async function center(page, selector, index = 0) {
       `ion-item-sliding:nth-of-type(${row + 1}) ion-item-options[side="start"] ion-item-option`
     );
     await tap(opt.x + opt.w / 2, opt.y + opt.h / 2);
-    await sleep(700);
+    // Dismiss the "Producto agregado" toast as soon as it shows, so it never covers the list.
+    // A late or missing toast is fine: the timeout is just a wait for it to appear
+    await page.waitForSelector('ion-toast', { visible: true, timeout: 500 }).catch(() => {});
+    await page.evaluate(() => Promise.all([...document.querySelectorAll('ion-toast')].map(t => t.dismiss())));
+    await sleep(400);
   }
 
   // 2. Open the cart, without the last "Producto agregado" toast covering its header
@@ -110,7 +114,7 @@ async function center(page, selector, index = 0) {
   await page.waitForSelector('ion-router-outlet .ion-page:not(.ion-page-hidden) app-slide-to-confirm .slide-knob', {
     visible: true,
   });
-  await sleep(1100);
+  await sleep(600);
 
   // 3. Charge: slide the knob all the way
   const knob = await center(page, 'app-slide-to-confirm .slide-knob');

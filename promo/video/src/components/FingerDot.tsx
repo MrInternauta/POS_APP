@@ -4,7 +4,7 @@ import { GestureEvent } from '../gestures';
 import { COLORS } from '../theme';
 
 const LEAD_IN = 0.35; // seconds the dot is visible before the first event
-const LINGER = 0.7; // and after the last one
+const LINGER = 0.35; // and after the last one (quick fade once the sale lands)
 
 // Only swipes and taps are finger positions; 'done' just marks when the sale landed.
 const isPosition = (e: GestureEvent) => e.kind !== 'done';
