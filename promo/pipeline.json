@@ -1,0 +1,67 @@
+{
+  "$comment": "Mini POS promo pipeline. Run: node promo/tools/pipeline.js [flags]. Paths are relative to promo/.",
+  "steps": [
+    {
+      "id": "seed",
+      "stage": "video",
+      "cwd": "tools",
+      "run": ["node", "seed.js"],
+      "description": "Borra y recrea la tienda de demostración en la base local."
+    },
+    {
+      "id": "shoot",
+      "stage": "video",
+      "cwd": "tools",
+      "run": ["node", "shoot.js"],
+      "description": "Toma las capturas de la app → tools/shots/."
+    },
+    {
+      "id": "screenshots",
+      "stage": "video",
+      "cwd": "tools",
+      "run": ["/usr/bin/python3", "promo.py", "capturas"],
+      "env": { "PROMO_OUT": ".." },
+      "description": "Genera las 8 capturas de Play (1080×1920) a partir de tools/shots/."
+    },
+    {
+      "id": "record",
+      "stage": "video",
+      "cwd": "tools",
+      "run": ["node", "record.js"],
+      "description": "Graba la venta real del cajero → video/public/sale.mp4."
+    },
+    {
+      "id": "render",
+      "stage": "video",
+      "cwd": "video",
+      "run": ["npm", "run", "render"],
+      "description": "Compone y renderiza el video → video/out/minipos-promo.mp4."
+    },
+    {
+      "id": "copy",
+      "stage": "video",
+      "cwd": ".",
+      "run": ["cp", "video/out/minipos-promo.mp4", "playstore/minipos-promo.mp4"],
+      "description": "Copia el video final a playstore/minipos-promo.mp4."
+    },
+    {
+      "id": "upload",
+      "stage": "upload",
+      "cwd": "tools",
+      "run": ["node", "youtube-upload.js"],
+      "description": "Sube el video a YouTube (no listado) e imprime el enlace."
+    }
+  ],
+  "youtube": {
+    "file": "playstore/minipos-promo.mp4",
+    "title": "Mini POS – Punto de venta simple para tu tienda",
+    "description": "Mini POS es el punto de venta para tiendas pequeñas en México.\nVende en segundos: desliza para agregar productos y cobra en un toque.\nConsulta todas tus ventas, administra a tu equipo y a tus clientes, y comparte tu catálogo en línea.\n\nDisponible en Google Play.",
+    "tags": ["punto de venta", "POS", "tienda", "abarrotes", "México", "Mini POS"],
+    "categoryId": "28",
+    "defaultLanguage": "es-MX",
+    "defaultAudioLanguage": "es-MX",
+    "privacyStatus": "unlisted",
+    "madeForKids": false,
+    "embeddable": true
+  }
+}

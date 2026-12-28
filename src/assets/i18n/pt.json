@@ -19,7 +19,8 @@
     "outOfStock": "Sem estoque",
     "notEnoughStock": "Estoque insuficiente",
     "createdAt": "Data de criação",
-    "ok": "OK"
+    "ok": "OK",
+    "back": "Voltar"
   },
   "tabs": {
     "dashboard": "Histórico",

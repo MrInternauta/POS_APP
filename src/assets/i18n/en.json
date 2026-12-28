@@ -19,7 +19,8 @@
     "outOfStock": "Out of stock",
     "notEnoughStock": "Not enough stock",
     "createdAt": "Created at",
-    "ok": "OK"
+    "ok": "OK",
+    "back": "Back"
   },
   "tabs": {
     "dashboard": "History",
